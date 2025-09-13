@@ -312,36 +312,47 @@ export default function Students() {
             <th>Tuition Fee</th>
           </tr>
         </thead>
-        <tbody>
-          {filtered.map((s, idx) => {
-            const isWomenCollege = (s.instituteName || "").toLowerCase().includes("women") || isGirlsCollege(s);
-            return (
-              <tr key={idx} style={{ backgroundColor: isWomenCollege ? "#ffe4e1" : "#e6e6fa" }}>
-                <td>{idx + 1}</td>
-                <td>
-                  <button onClick={() => {
-                    const newData = [...filtered];
-                    newData.splice(idx, 1);
-                    setFiltered(newData);
-                  }}>❌</button>
-                </td>
-                <td>
-                  <button onClick={() => moveRow(idx, "up")}>⬆</button>
-                  <button onClick={() => moveRow(idx, "down")}>⬇</button>
-                </td>
-                <td>{s.instCode}</td>
-                <td>{s.instituteName}</td>
-                <td>{s.place}</td>
-                <td>{s.distCode}</td>
-                <td>{s.branchCode}</td>
-                <td>{s.branchName}</td>
-                {displayCaste === "" && casteOptions.map(c => <td key={c}>{s[casteMap[c]]}</td>)}
-                {displayCaste !== "" && <td>{s[casteMap[displayCaste]]}</td>}
-                <td>{s.tuitionFee}</td>
-              </tr>
-            );
-          })}
-        </tbody>
+       <tbody>
+  {filtered.map((s, idx) => {
+    const isWomenCollege = (s.instituteName || "").toLowerCase().includes("women") || isGirlsCollege(s);
+
+    // Mark special colleges as green
+    const greenColleges = [
+      "BESTPU", "APUCPU", "MBUTPU", "ADTPPU", "GGURPU",
+      "SRMUPU", "VITAPU", "VITAPUMT", "AITSPU", "CENUPU"
+    ];
+    const isGreenCollege = greenColleges.includes(s.instCode);
+
+    const rowColor = isGreenCollege ? "#90ee90" : isWomenCollege ? "#ffe4e1" : "#e6e6fa";
+
+    return (
+      <tr key={idx} style={{ backgroundColor: rowColor }}>
+        <td>{idx + 1}</td>
+        <td>
+          <button onClick={() => {
+            const newData = [...filtered];
+            newData.splice(idx, 1);
+            setFiltered(newData);
+          }}>❌</button>
+        </td>
+        <td>
+          <button onClick={() => moveRow(idx, "up")}>⬆</button>
+          <button onClick={() => moveRow(idx, "down")}>⬇</button>
+        </td>
+        <td>{s.instCode}</td>
+        <td>{s.instituteName}</td>
+        <td>{s.place}</td>
+        <td>{s.distCode}</td>
+        <td>{s.branchCode}</td>
+        <td>{s.branchName}</td>
+        {displayCaste === "" && casteOptions.map(c => <td key={c}>{s[casteMap[c]]}</td>)}
+        {displayCaste !== "" && <td>{s[casteMap[displayCaste]]}</td>}
+        <td>{s.tuitionFee}</td>
+      </tr>
+    );
+  })}
+</tbody>
+
       </table>
 
       <style jsx>{`

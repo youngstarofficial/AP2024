@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
     console.log("Fetched Students Data:", students);  // Debug: Check structure in console
 
-    res.status(200).json(students);
+    res.status(200).json(students); 
   } catch (err) {
     console.error("MongoDB error:", err);
     res.status(500).json({ error: "Failed to fetch students" });
